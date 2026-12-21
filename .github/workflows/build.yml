@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o LOBO-MOD.zip && gradle -p LOBO assembleDebug
+      - run: unzip -o LOBO-*.zip && gradle -p LOBO assembleDebug
       - run: cp LOBO/app/build/outputs/apk/debug/app-debug.apk "LOBO MOD.apk"
       - uses: actions/upload-artifact@v4
         with: { name: LOBO-MOD-APK, path: LOBO MOD.apk }
